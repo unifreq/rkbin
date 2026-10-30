@@ -2,3 +2,7 @@
 FlashHead.bin
 UsbHead.bin
 .diff*
+
+# 本地构建残留（非 rkbin 发布内容）
+/boot_merger
+/rk3572_loader_*.bin
