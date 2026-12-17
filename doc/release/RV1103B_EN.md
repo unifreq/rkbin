@@ -1,5 +1,131 @@
 # RV1103B Release Note
 
+## rv1103b_spl_v5_v1.00.bin
+
+| Date       | File                     | Build commit | Severity  |
+| ---------- | :----------------------- | ------------ | -------- |
+| 2026-10-27 | rv1103b_spl_v5_v1.00.bin | f27a0645d26d | important |
+
+### New
+
+1. Initial version based on U-Boot v5 branch.
+
+------
+
+## rv1103b_ddr_864MHz{_tb}_v1.09.bin
+
+| Date       | File                              | Build commit | Severity  |
+| ---------- | :-------------------------------- | ------------ | --------- |
+| 2026-10-26 | rv1103b_ddr_864MHz{_tb}_v1.09.bin | a27d08667d   | important |
+
+### New
+
+1. Add support for RV1106BS.
+
+### Fixed
+
+| Index | Severity  | Update                         | Issue description      | Issue source |
+| ----- | --------- | ------------------------------ | ---------------------- | ------------ |
+| 1     | important | Adjust DQS OE timing           | Improve DDR stability  | -            |
+| 2     | important | Tune DDR2 signal configuration | Improve DDR2 stability | -            |
+
+------
+
+## rv1103b_spl_v1.02.bin
+
+| Date       | File                  | Build commit | Severity  |
+| ---------- | :-------------------- | ------------ | --------- |
+| 2026-10-23 | rv1103b_spl_v1.02.bin | ab071d7ddfc  | important |
+
+### New
+
+1. Add RV1106BS secure efuse support and fix RV1103B legacy secure OTP layout compatibility, so the secure boot enable flag and RSA key hash are read correctly on both RV1103B and RV1106BS.
+2. Fix SPL A/B rollback index read: after the function naming alignment, the rollback index override in SPL takes effect again.
+3. Update the SPL thunderboot entry blob shared by RV1103B/RV1106.
+4. Print board "Model: xxx" in the SPL serial log.
+5. Fix SPI NAND/NOR boot storage issues: wrong spi_slave pointer in SFC probe corrupting DM memory, SFC delay lines not reset before tuning, MTD BLK large reads not chunked by max_read_size, SPI_DMA_PREPARE wrongly cleared in partial read, and wrong ending_lba of GPT in SPI NAND factory mode.
+6. Fix eMMC boot issues: extend the CMD1 retry timeout to 1 second, stop sending CMD16 to set block length on eMMC, and fix dw_mmc incorrectly skipping sample clock configuration.
+7. Add support for more SPI NAND / SPI NOR devices, fix device parameters, and remove QUADIO read-cache variants and duplicate entries.
+8. Skip the legacy pinctrl-rockchip driver for RV1103B to reduce SPL size.
+
+------
+
+## rv1103b_tee_ta_v1.07.bin
+
+| Date       | File                     | Build commit | Severity  |
+| ---------- | :----------------------- | ------------ | --------- |
+| 2026-10-16 | rv1103b_tee_ta_v1.07.bin | a71726aef    | important |
+
+### New
+
+1. Compatible with RV1103BS/RV1106BS platforms.
+
+------
+
+## rv1103b_hpmcu_wrap_v2.04rc7.bin
+
+| Date       | File                            | Build commit | Severity  |
+| ---------- | ------------------------------- | ------------ | --------- |
+| 2026-09-30 | rv1103b_hpmcu_wrap_v2.04rc7.bin | 8631322      | important |
+
+### New
+
+1. Upgrade RV1103B HPMCU wrap firmware to v2.04rc7.
+2. Adapt RKTRUST/RV1103BTOS_MCU_WRAP.ini MCU0 path.
+
+------
+
+## rv1103b_tee_ta_v1.06.bin
+
+| Date       | File                     | Build commit | Severity  |
+| ---------- | :----------------------- | ------------ | --------- |
+| 2026-09-24 | rv1103b_tee_ta_v1.06.bin | e48c4cffb    | important |
+
+### New
+
+1. Support the use of RSA public keys with lengths of 3072 and 4096 to replace the default public key in the TEE OS firmware.
+
+### Fixed
+
+| Index | Severity  | Update                                                       | Issue description                                            | Issue source |
+| ----- | --------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------ |
+| 1     | important | If the serial port is halted, no information will be printed | The non-secure world may halt the serial port, resulting in timeouts in serial port printing in the secure world, which in turn leads to timeouts in responding to external interrupts | 610227       |
+| 2     | important | Fix the panic caused by RSA verification failure             | A failure in RSA verification may inadvertently trigger an fault injection attack, resulting in a TEE OS panic | 639776       |
+| 3     | important | Fix crypto_service reserved field size mismatch with 32-bit TA | The 32-bit TA passes a 100-byte rk_cipher_config/rk_aead_config buffer, while the 64-bit TEE OS expects 104 bytes (8-byte void* reserved field), so the size check rejects the TA request | 646458       |
+| 4     | important | Integrate CVE patchs                                         | CVE-2026-53764<br />CVE-2026-85059<br />CVE-2026-42546<br />CVE-2025-10263<br />CVE-2026-41434<br />CVE-2026-53763<br />CVE-2026-45614<br />CVE-2026-33662<br />CVE-2026-33317<br />CVE-2025-46733 | -            |
+
+------
+
+## rv1103b_ddr_864MHz{_tb}_v1.08.bin
+
+| Date       | File                              | Build commit | Severity  |
+| ---------- | :-------------------------------- | ------------ | --------- |
+| 2026-08-27 | rv1103b_ddr_864MHz{_tb}_v1.08.bin | fd3fd307c5   | important |
+
+### Fixed
+
+| Index | Severity  | Update                                                | Issue description           | Issue source |
+| ----- | --------- | ----------------------------------------------------- | --------------------------- | ------------ |
+| 1     | important | Disable auto sr and pd by default                     | Improve stability           | -            |
+| 2     | important | Adjust DDR3 default frequency to 864MHz and optimize SI configuration | Improve stability | -            |
+| 3     | important | Optimize rd/wr training parameters and flow           | Improve stability           | -            |
+| 4     | important | Optimize gate training flow for 8-bit DDR             | Improve 8-bit DDR stability | -            |
+
+------
+
+## rv1103b_ddr_924MHz{_tb}_v1.07.bin
+
+| Date       | File                              | Build commit | Severity  |
+| ---------- | :-------------------------------- | ------------ | --------- |
+| 2026-06-18 | rv1103b_ddr_924MHz{_tb}_v1.07.bin | 2bf646c6e6   | important |
+
+### New
+
+1. Add non-KGD package support.
+2. Add support for 8-bit bus width detection.
+
+------
+
 ## rv1103b_tee_ta_v1.05.bin
 
 | Date       | File                     | Build commit | Severity  |

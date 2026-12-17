@@ -34,6 +34,13 @@ bin/rk35/rk3562_bl31_v1.23.elf
 bin/rk35/rk3562_bl32_v1.08.bin
 ```
 
+> Files with "_v5" in their names originate from or are intended for the v5 branch of U-Boot. For example:
+>
+> RKBOOT/RK3568MINIALL_V5.ini
+>
+> bin/rk35/rk356x_spl_v5_v1.00.bin
+>
+> tools/uboot/v5/
 
 ## Submission Principles
 
@@ -58,12 +65,18 @@ When there is no -1, at least one review +1 from the patch owner or a reviewer i
 
 ## Commit Message Guidelines
 
-This document defines commit message format requirements for patches of different file types. The goals are:
+This document defines commit message format requirements for patches of different file types:
 
 - Make the current version traceable to the source repository through the commit message
+- Use the output of `git log --oneline` for referenced source commits
 - Unify the commit style
+- `Build from...` and `Update features...` are currently mandatory. If you are unsure what to put in `Update features`, it is recommended to use the same content as `Build from`.
 
 > **Note**: This document only defines the basic guideline requirements. To improve traceability, submitters may make reasonable adjustments based on these rules.
+
+### ini
+
+- TRUST.ini file: Firmware addresses in newly added files should use absolute addresses (the old relative address format is deprecated).
 
 
 ### binary
@@ -249,6 +262,8 @@ Description:
 
 ## Release Documents
 
+### Content Requirements
+
 When binary files are updated, please update both the Chinese and English documents under `doc/release/` accordingly. Refer to the existing documents for the specific format. Important notes:
 
 - `File`: If multiple files are updated, `{}` can be used as a wildcard expression.
@@ -259,7 +274,16 @@ When binary files are updated, please update both the Chinese and English docume
 
   > Chinese version: 紧急 > 重要 > 普通。
 
-- `New`: Use this when new features are updated, and describe them item by item in text form.
+- `New`: Use this when new features are updated, and describe them
+  item by item in text form. Each item must have a sequence number,
+  even if there is only one item.
+
+  For example:
+
+  ```
+  1. Add ...
+  2. Improve ...
+  ```
 
 - `Fixed`: Use this when fixing issues, and describe them item by item in table form.
 
@@ -268,3 +292,52 @@ When binary files are updated, please update both the Chinese and English docume
 - Insert a horizontal separator at the end after the update is complete: `------`.
 
 - Run the pre-submission check: `./scripts/checkpatch.sh`.
+
+### **Auto Generation**
+
+In addition to manually adding release document content, you can also modify `scripts/doc-template.txt` as needed, and then run the following command to automatically generate the corresponding content for `doc/release/*.md`.
+
+```shell
+./scripts/release-doc.sh -f scripts/doc-template.txt
+```
+
+> With this approach, you only need to focus on the document content itself, without worrying about the Markdown document structure or content format.
+
+## Tools
+
+### FIT
+
+- mkimage: only used for packaging FIT non-secure firmware; does not support secure firmware packaging and signing.
+- `uboot/`: tool directory used by the next-dev branch and v5 branch. The mkimage in this directory supports FIT non-secure firmware packaging and secure firmware packaging and signing.
+- fit-repack.sh: used for re-signing FIT secure firmware.
+- fit-sign.sh: used for standalone signing of FIT firmware.
+- fit-unpack.sh: used for unpacking FIT firmware.
+- dtc: used for generating FIT firmware.
+
+### Firmware
+
+- resource_tool: used for packaging and unpacking resource.img.
+- boot_merger: used for packaging Loader.
+- rk_sign_tool: used for signing Loader.
+- trust_merger: used for packaging RK-format trust.img (deprecated).
+- loaderimage: used for packaging RK-format uboot.img and trust.img (deprecated).
+- mkkrnlimg: used for packaging RK-format kernel.img (deprecated).
+- programmer_image_tool: used for converting update.img to an offline programmer image.
+- `burner_image_kits/`: used for creating offline programmer images through the command line (programmer_image_tool is recommended).
+- pcie_idb_config.sh: used for setting PCIe parameters of pcie_idb.img.
+
+### DDR
+
+- ddrbin_tool.py: used for modifying DDR bin configurations.
+- ddrbin_param.txt
+- ddrbin_tool_user_guide.txt
+
+### Flashing
+
+- rkdeveloptool: used for flashing firmware (deprecated).
+- upgrade_tool: used for flashing firmware.
+
+### Others
+
+- gpt2env: used for converting parameter.txt to a GPT partition table recognized by U-Boot.
+- bmp2gray16: used for image format conversion.

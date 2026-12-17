@@ -1,5 +1,87 @@
 # rv1126b Release Note
 
+## rv1126b_bl32_v1.09.bin
+
+| Date       | File                   | Build commit | Severity  |
+| ---------- | :--------------------- | ------------ | --------- |
+| 2026-09-24 | rv1126b_bl32_v1.09.bin | e48c4cffb    | important |
+
+### Fixed
+
+| Index | Severity  | Update               | Issue description                                            | Issue source |
+| ----- | --------- | -------------------- | ------------------------------------------------------------ | ------------ |
+| 1     | important | Integrate CVE patchs | CVE-2026-53764<br />CVE-2026-85059<br />CVE-2026-42546<br />CVE-2025-10263<br />CVE-2026-41434<br />CVE-2026-53763<br />CVE-2026-45614<br />CVE-2026-33662<br />CVE-2026-33317 | -            |
+
+------
+
+## rv1126b_usbplug_spinand_cont_v1.03.bin
+
+| Date       | File                                   | Build commit | Severity |
+| ---------- | :------------------------------------- | ------------ | -------- |
+| 2026-03-03 | rv1126b_usbplug_spinand_cont_v1.03.bin | d86aef4ef0d3 | moderate |
+
+### New
+
+1. Support mxic and gigadevice spinand continues read mode.
+
+------
+
+## rv1126b_bl31_v1.14.elf
+
+| Date       | File                  | Build commit | Severity  |
+| ---------- | :-------------------- | ------------ | --------- |
+| 2026-09-01 | rv1126b_bl31_v1.14.elf | c61e21f08 | important |
+
+### New
+
+1. Support wake-up via non-GPIO0 pins.
+2. Add CANFD support for J/M chips.
+
+------
+
+## rv1126b_bl32_v1.08.bin
+
+| Date       | File                   | Build commit | Severity  |
+| ---------- | :--------------------- | ------------ | --------- |
+| 2026-08-24 | rv1126b_bl32_v1.08.bin | 6adc764a6    | important |
+
+### Fixed
+
+| Index | Severity  | Update                                                       | Issue description                                            | Issue source |
+| ----- | --------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------ |
+| 1     | important | Fix crypto_service reserved field size mismatch with 32-bit TA | The 32-bit TA passes a 100-byte rk_cipher_config/rk_aead_config buffer, while the 64-bit TEE OS expects 104 bytes (8-byte void* reserved field), so the size check rejects the TA request | 646458       |
+
+------
+
+## rv1126b_bl32_v1.07.bin
+
+| Date       | File                   | Build Commit | Severity  |
+| ---------- | ---------------------- | ------------ | --------- |
+| 2026-07-17 | rv1126b_bl32_v1.07.bin | 2ab53cfb3    | important |
+
+### Fixed
+
+| Index | Severity  | Update                                                       | Issue description                                            | Issue source |
+| ----- | --------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------ |
+| 1     | important | Supports 0-1G DDR address space                              | When the DDR size is greater than 3G, the DDR starting address starts from 0, leading to TEE mistakenly identifying it as an illegal address | 640948       |
+| 2     | important | Fix the panic caused by RSA verification failure             | A failure in RSA verification may inadvertently trigger an fault injection attack, resulting in a TEE OS panic | 639776       |
+| 3     | important | If the serial port is halted, no information will be printed | The non-secure world may halt the serial port, resulting in timeouts in serial port printing in the secure world, which in turn leads to timeouts in responding to external interrupts | 610227       |
+| 4     | important | Integrate the CVE-2025-46733 patch                           | For details, see https://nvd.nist.gov/vuln/detail/CVE-2025-46733 | -            |
+
+------
+
+## rv1126b_usbplug_v1.03.bin
+
+| Date       | File                       | Build commit | Severity  |
+| ---------- | :------------------------- | ------------ | --------- |
+| 2026-06-17 | rv1126b_usbplug_v1.03.bin  | df65f0e1b4   | important |
+
+### New
+
+1. Add new spiflash support.
+
+------
+
 ## rv1126b_bl32_v1.06.bin
 
 | Date       | File                   | Build Commit | Severity  |

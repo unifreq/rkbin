@@ -1,5 +1,31 @@
 # RK182X Release Note
 
+------
+
+## rk1820_ddr_v1.16.bin
+
+| Date       | File                 | Build commit | Severity |
+| ---------- | :------------------- | ------------ | -------- |
+| 2026-08-31 | rk1820_ddr_v1.16.bin | e9d8710d19   | moderate |
+
+### New
+
+1. Add rk_atags support.
+
+------
+
+## rk1820_spl_v1.10.bin
+
+| Date | File | Build commit | Severity |
+| ---- | :--- | ------------ | -------- |
+| 2026-08-25 | rk1820_spl_v1.10.bin | d313d9ad372 | important |
+
+### New
+
+1. Build from v5 branch.
+
+------
+
 ## rk1820_ddr_v1.10.bin
 
 | Date       | File                 | Build commit | Severity |
@@ -8,7 +34,7 @@
 
 ### New
 
-1. Add RK1828 support
+1. Add RK1828 support.
 
 ## rk1820_spl_v1.0.0.bin
 
@@ -31,4 +57,4 @@
 
 ### New
 
-1. Add vendor partition support
+1. Add vendor partition support.

@@ -34,6 +34,13 @@ bin/rk35/rk3562_bl31_v1.23.elf
 bin/rk35/rk3562_bl32_v1.08.bin
 ```
 
+> 文件名带有"_v5"关键字的表示来源或用于u-boot的v5分支。例如：
+>
+> RKBOOT/RK3568MINIALL_V5.ini
+>
+> bin/rk35/rk356x_spl_v5_v1.00.bin
+>
+> tools/uboot/v5/
 
 ## 提交原则
 
@@ -58,13 +65,18 @@ bin/rk35/rk3562_bl32_v1.08.bin
 
 ## 提交规范
 
-本文档对不同类型的文件补丁做出 commit message 格式要求，目标是：
+本文档对不同类型的文件补丁做出 commit message 格式要求：
 
 - 通过提交信息，当前版本能在源码仓库中被溯源
+- 引用的源码提交记录请使用`git log --oneline` 的输出结果
 - 统一提交风格
+- 目前 `Build from...` 和 `Update features...`是必填项，如果不知道`Update features`的内容应该填写什么，建议跟`Build from`内容保持一致即可。
 
 > **注意**：本文档只是做出了基本的规范要求，提交者为了更准确溯源可以在此基础规则上自行做出合理调整。
 
+### ini
+
+- TRUST.ini 文件：新增文件中的固件地址应使用绝对地址（旧写法是相对地址，已弃用）。
 
 ### binary
 
@@ -249,6 +261,8 @@ Change-Id: I0d35a045596666aee54be6e2cf7efd01788bcc58
 
 ## Release文档
 
+### 内容要求
+
 Binary文件更新时请同步更新`doc/release/`下的中、英文档，具体格式请参考现有文档。几点重要说明：
 
 - `文件`：如果更新的是多个文件，可用`{}` 模糊表示。
@@ -259,7 +273,14 @@ Binary文件更新时请同步更新`doc/release/`下的中、英文档，具体
 
   > 英文版本：critical > important > moderate。
 
-- `New`：有新的feature更新时启用，以文字形式逐项说明。
+- `New`：有新的feature更新时启用，以文字形式逐项说明。每一项说明都必须有顺序编号（即使只有一项）。
+
+  例如：
+
+  ```
+  1. 新增 ...
+  2. 提升 ...
+  ```
 
 - `Fixed`：修复问题时启用，以表格形式逐项说明。
 
@@ -268,3 +289,52 @@ Binary文件更新时请同步更新`doc/release/`下的中、英文档，具体
 - 更新完成后在末尾插入水平分隔符：`------`。
 
 - 提交前执行检查： `./scripts/checkpatch.sh` 。
+
+### **自动生成**
+
+除了手动添加Release文档内容，用户还可以按需修改 `scripts/doc-template.txt` ，然后执行下面的命令自动生成对应的`doc/release/*.md`内容。
+
+```shell
+./scripts/release-doc.sh -f scripts/doc-template.txt
+```
+
+> 这种方式下用户只需要关注文档内容本身，不需要关心md文档和内容格式。
+
+## Tools
+
+### FIT
+
+- mkimage：只用于 FIT 非安全固件打包，不支持安全固件打包签名。
+- `uboot/`：next-dev 分支和 v5 分支使用的工具目录，其中 mkimage 支持 FIT 非安全固件打包和安全固件打包签名。
+- fit-repack.sh：用于 FIT 安全固件重签名。
+- fit-sign.sh：用于 FIT 固件独立签名。
+- fit-unpack.sh：用于 FIT 固件解包。
+- dtc：用于生成 FIT 固件。
+
+### 固件
+
+- resource_tool：用于 resource.img 打包和解包。
+- boot_merger：用于 Loader 打包。
+- rk_sign_tool：用于 Loader 签名。
+- trust_merger：用于 RK 格式 trust.img 打包（已废弃）。
+- loaderimage：用于 RK 格式 uboot.img、trust.img 打包（已废弃）。
+- mkkrnlimg：用于 RK 格式 kernel.img 打包（已废弃）。
+- programmer_image_tool：用于将 update.img 转换为离线烧录器镜像。
+- `burner_image_kits/`：用于通过命令行制作离线烧录器镜像（推荐使用 programmer_image_tool）。
+- pcie_idb_config.sh：用于设置 pcie_idb.img 的 PCIe 参数。
+
+### DDR
+
+- ddrbin_tool.py：用于修改 DDR bin 配置。
+- ddrbin_param.txt
+- ddrbin_tool_user_guide.txt
+
+### 烧写
+
+- rkdeveloptool：用于烧写固件（已废弃）。
+- upgrade_tool：用于烧写固件。
+
+### 其它
+
+- gpt2env：用于将 parameter.txt 转换为 U-Boot 可识别的 GPT 分区表。
+- bmp2gray16：用于图片格式转换。
